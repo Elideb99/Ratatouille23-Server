@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  server:
+    build: .
+    image: "imagecontainer:latest"
+    ports:
+      - "8070:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/youract?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=passwordmysql2022!
+    depends_on:
+      - mysql
+
+  mysql:
+    image: "mysqlcontainer:8.0"
+    ports:
+      - "3308:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=passwordmysql2022!
+      - MYSQL_DATABASE=youract

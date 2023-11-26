@@ -1,0 +1,58 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.0.1'
+	id 'io.spring.dependency-management' version '1.1.0'
+	id 'com.palantir.docker' version '0.22.1'
+}
+
+group = 'com.youract'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17'
+
+repositories {
+	mavenCentral()
+}
+	docker {
+			name "springserver"
+			dockerfile file('Dockerfile')
+			copySpec().from(jar).rename (".*","app.jar")
+			buildArgs(['JAR_FILE': "app.jar"])
+		}
+
+bootJar {
+	duplicatesStrategy = 'EXCLUDE'
+}
+
+
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.projectlombok:lombok:1.18.22'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	// https://mvnrepository.com/artifact/mysql/mysql-connector-java
+	implementation group: 'mysql', name: 'mysql-connector-java', version: '8.0.31'
+    testImplementation 'junit:junit:4.13.1'
+    testImplementation 'junit:junit:4.13.1'
+
+	implementation 'com.google.cloud:google-cloud-translate:2.3.0'
+	implementation "com.deepl.api:deepl-java:1.3.0"
+	implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.15.2'
+
+	implementation group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.14'
+	implementation group: 'org.json', name: 'json', version: '20230618'
+	implementation 'com.google.code.gson:gson:2.8.8'
+	implementation 'org.jsoup:jsoup:1.14.3'
+	implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.13.0'
+
+
+
+
+
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
