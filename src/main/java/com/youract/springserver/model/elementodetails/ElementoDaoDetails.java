@@ -22,7 +22,7 @@ public class ElementoDaoDetails {
     @Autowired
     private ElementoRepositoryDetails elementoRepositoryDetails;
 
-   // public Elemento elemento=new Elemento();
+    public Elemento elemento=new Elemento();
     @Autowired
     private ElementoRepository elementoRepository;
 
@@ -79,11 +79,10 @@ public class ElementoDaoDetails {
         }
     }
 
-    public ResponseEntity<String> deleteElementoDetails(@PathVariable String tavolo,@RequestBody ElementoDetailsDTO patchData) {
+    public ResponseEntity<String> deleteElementoDetails(@PathVariable int idElementod,@RequestBody ElementoDetailsDTO patchData) {
         try {
 
-
-            List<ElementoDetails> elementoDetailsList = elementoRepositoryDetails.findByTavoloEquals(tavolo);
+            List<ElementoDetails> elementoDetailsList = elementoRepositoryDetails.findByIdElementod(idElementod);
 
             for (ElementoDetails elementoDetails : elementoDetailsList) {
                 if (patchData.getQuantita() > 0) {
@@ -121,7 +120,9 @@ public class ElementoDaoDetails {
         float sommaPrezzi = 0.0f;
 
         for (ElementoDetails elemento : elementiFiltrati) {
-            sommaPrezzi += elemento.getElem().getPrezzo();
+            float prezzoElemento= elemento.getElem().getPrezzo();
+            int quantitaElemento=elemento.getQuantita();
+            sommaPrezzi+=prezzoElemento*quantitaElemento;
         }
 
         return sommaPrezzi;
@@ -132,7 +133,6 @@ public class ElementoDaoDetails {
     {
         elementoDetails.setElem(elementoRepository.findByNome(nomeElemento));
         return elementoRepositoryDetails.save(elementoDetails);
-
     }
 
 

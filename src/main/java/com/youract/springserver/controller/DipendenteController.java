@@ -43,7 +43,7 @@ public class DipendenteController {
         return dipendenteDao.visualizzaDipendenti();
     }
 
-    //LOGIN
+
     @PostMapping("/dipendente/check/{incaricoDipendente}")
     public Map checkEmailAndPassword(@RequestBody Dipendente dipendente,@PathVariable String incaricoDipendente) throws Exception {
 
@@ -64,7 +64,7 @@ public class DipendenteController {
 
 
     @PutMapping("/amministratore/dipendente")
-    public Dipendente inserisciDipendente(@RequestBody Dipendente dipendente)throws Exception
+    public Map inserisciDipendente(@RequestBody Dipendente dipendente)throws Exception
     {
        return dipendenteDao.inserisciDip(dipendente);
     }

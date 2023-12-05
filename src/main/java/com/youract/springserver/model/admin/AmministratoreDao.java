@@ -21,9 +21,9 @@ public class AmministratoreDao {
     public Map aggiungiAmministratore(@RequestBody Amministratore amministratore) throws Exception
     {
 
-        if(amministratore.getUsernameAdmin()!=null)
+        if(amministratore.getEmailAdmin()!=null)
         {
-            Optional<Amministratore> login=amministratoreRepository.findByUsernameAdmin(amministratore.getUsernameAdmin());
+            Optional<Amministratore> login=amministratoreRepository.findByEmailAdminEquals(amministratore.getEmailAdmin());
 
             if(login.isPresent())
             {

@@ -14,6 +14,7 @@ import java.util.Optional;
 public interface DipendenteRepository extends CrudRepository<Dipendente, Integer> {
 
     Dipendente findByEmailDipendenteEquals(String emailDipendente);
+    Optional<Dipendente> findByEmailDipendente(String emailDipendente);
 
     Optional<Dipendente> findByEmailDipendenteAndPasswordDipendenteAndIncaricoDipendente(String emailDipendente,String passwordDipendente,String incaricoDipendente);
 

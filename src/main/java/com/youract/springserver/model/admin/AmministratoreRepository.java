@@ -18,7 +18,7 @@ public interface AmministratoreRepository extends JpaRepository<Amministratore, 
     Optional<Amministratore> findByUsernameAdminAndPasswordAdmin(String usernameAdmin,String passwordAdmin);
     Amministratore findByEmailAdmin(String emailAdmin);
     Amministratore findByIdAdmin(int idAdmin);
-    Optional<Amministratore> findByUsernameAdmin(String usernameAdmin);
+    Optional<Amministratore> findByEmailAdminEquals(String emailAdmin);
 
 
 

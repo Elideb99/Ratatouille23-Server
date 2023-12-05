@@ -98,13 +98,35 @@ public class DipendenteDao {
 
     }
 
-    public Dipendente inserisciDip(@RequestBody Dipendente dipendente)
+    public Map inserisciDip(@RequestBody Dipendente dipendente) throws Exception
     {
+        if(dipendente.getEmailDipendente()!=null)
+        {
+            Optional<Dipendente> find=repository.findByEmailDipendente(dipendente.getEmailDipendente());
 
-        Integer id=amministratore.getIdAdmin();
-        dipendente.setAmministratore(amministratoreRepository.findByIdAdmin(id));
-        return repository.save(dipendente);
+            if(find.isPresent())
+            {
+                Map<String, String> response = new HashMap<>();
+                response.put("message", "Il dipendente è già presente nel database.");
 
+                return response;
+            }
+            else
+            {
+                Integer id=amministratore.getIdAdmin();
+                dipendente.setAmministratore(amministratoreRepository.findByIdAdmin(id));
+                repository.save(dipendente);
+                Map<String,String> response=new HashMap<>();
+                response.put("message","Inserimento avvenuto con successo!");
+                return response;
+
+            }
+
+
+        }
+        else {
+            throw  new Exception("Inserisci L'email corretta!");
+        }
 
     }
 

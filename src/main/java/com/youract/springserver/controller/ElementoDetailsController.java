@@ -57,11 +57,11 @@ public class ElementoDetailsController {
         return elementoDaoDetails.visualizzaElDetails();
     }
 
-    @DeleteMapping("/elementod/delete/{idElementod}")
+   /* @DeleteMapping("/elementod/delete/{idElementod}")
     public String deleteelementod(@PathVariable int idElementod)
     {
         return elementoDaoDetails.deleteelementod(idElementod);
-    }
+    }*/
 
 
     @PostMapping("/elementod/save/{nome}")
@@ -83,9 +83,9 @@ public class ElementoDetailsController {
     }
 
 
-    @PatchMapping("/delete/{tavolo}")
-    public ResponseEntity<String> deleteElementoDetails(@PathVariable String tavolo,@RequestBody ElementoDetailsDTO patchData) {
-        return elementoDaoDetails.deleteElementoDetails(tavolo, patchData);
+    @PatchMapping("/delete/{idElementod}")
+    public ResponseEntity<String> deleteElementoDetails(@PathVariable int idElementod,@RequestBody ElementoDetailsDTO patchData) {
+        return elementoDaoDetails.deleteElementoDetails(idElementod, patchData);
     }
 
 
