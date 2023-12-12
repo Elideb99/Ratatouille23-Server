@@ -57,12 +57,6 @@ public class ElementoDetailsController {
         return elementoDaoDetails.visualizzaElDetails();
     }
 
-   /* @DeleteMapping("/elementod/delete/{idElementod}")
-    public String deleteelementod(@PathVariable int idElementod)
-    {
-        return elementoDaoDetails.deleteelementod(idElementod);
-    }*/
-
 
     @PostMapping("/elementod/save/{nome}")
     public ElementoDetails aggiungiElementoDetails(@RequestBody ElementoDetails elementoDetails,@PathVariable String nome) throws Exception

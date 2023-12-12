@@ -101,19 +101,6 @@ public class ElementoDaoDetails {
     }
 
 
-    public String deleteelementod(int idElementod)
-    {
-        if(elementoRepositoryDetails.existsById(idElementod))
-        {
-            elementoRepositoryDetails.deleteById(idElementod);
-            return "deleted "+idElementod;
-        }
-        else {
-            return "non esiste un elemento con questo id";
-        }
-    }
-
-
     public Float sommaPrezziPerTavolo(@PathVariable String tavolo) {
         List<ElementoDetails> elementiFiltrati = elementoRepositoryDetails.findByTavoloEquals(tavolo);
 

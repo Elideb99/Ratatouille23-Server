@@ -24,6 +24,18 @@ public class Attivita {
     private String telefonoAttivita;
     private String tipoAttivita;
 
+    private String imageUri;
+
+    public String getImageUri() {
+        return imageUri;
+    }
+
+    public void setImageUri(String imageUri) {
+        this.imageUri = imageUri;
+    }
+
+
+
     @ManyToOne
     @JoinColumn(name = "amministratore_fk",nullable = false)
     private Amministratore amministratore;
@@ -59,6 +71,8 @@ public class Attivita {
                 ",cittaAttivita="+ cittaAttivita + '\'' +
                 ",telefonoAttivita="+ telefonoAttivita + '\'' +
                 ",tipoAttivita="+ tipoAttivita +'\'' +
+                ",imageUri="+ imageUri +'\'' +
+
                 '}';
     }
 
@@ -109,5 +123,6 @@ public class Attivita {
     public void setTipoAttivita(String tipoAttivita) {
         this.tipoAttivita = tipoAttivita;
     }
+
 
 }
