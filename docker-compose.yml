@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   server:
     build: .
@@ -6,9 +5,9 @@ services:
     ports:
       - "8070:8080"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/youract?createDatabaseIfNotExist=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=passwordmysql2022!
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/youract?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-root}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
     depends_on:
       - mysql
 
@@ -17,5 +16,5 @@ services:
     ports:
       - "3308:3306"
     environment:
-      - MYSQL_ROOT_PASSWORD=passwordmysql2022!
-      - MYSQL_DATABASE=youract
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_DATABASE: youract
